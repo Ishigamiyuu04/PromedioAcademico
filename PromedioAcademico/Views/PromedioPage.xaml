@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:PromedioAcademico.ViewModels"
+             x:Class="PromedioAcademico.Views.PromedioPage"
+             x:DataType="vm:PromedioViewModel"
+             Title="Promedio académico">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="14" MaximumWidthRequest="500">
+
+            <Label Text="Promedio académico"
+                   FontSize="26"
+                   FontAttributes="Bold" />
+
+            <Label Text="Ingresa las calificaciones de tus tres unidades (0 a 10, se aceptan decimales)." />
+
+            <Entry Placeholder="Calificación 1"
+                   Keyboard="Numeric"
+                   Text="{Binding Calificacion1}" />
+
+            <Entry Placeholder="Calificación 2"
+                   Keyboard="Numeric"
+                   Text="{Binding Calificacion2}" />
+
+            <Entry Placeholder="Calificación 3"
+                   Keyboard="Numeric"
+                   Text="{Binding Calificacion3}" />
+
+            <Button Text="Calcular promedio"
+                    Command="{Binding CalcularCommand}" />
+
+            <!-- Mensaje de error -->
+            <Label Text="{Binding MensajeError}"
+                   IsVisible="{Binding TieneError}"
+                   TextColor="Red"
+                   FontAttributes="Bold" />
+
+            <!-- Resultados -->
+            <VerticalStackLayout IsVisible="{Binding TieneResultado}" Spacing="6">
+                <Label Text="{Binding Promedio, StringFormat='Promedio: {0}'}"
+                       FontSize="22"
+                       FontAttributes="Bold" />
+                <Label Text="{Binding Nivel, StringFormat='Nivel: {0}'}"
+                       FontSize="22"
+                       FontAttributes="Bold" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
